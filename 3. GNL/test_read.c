@@ -218,7 +218,5 @@ char    *get_next_line(int fd)
 		return (NULL);
 	free(reste);
 	reste = tmp;
-	if (!reste)
-		return (NULL);
 	return (line);
 }
