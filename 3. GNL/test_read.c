@@ -192,12 +192,33 @@ char    *get_next_line(int fd)
 {
     static char *reste;
     char *line;
+	char *tmp;
 
     if (fd < 0 || BUFFER_SIZE <= 0)
         return (NULL);
     if (!reste)
-        reste = malloc(1);
-    if (!reste)
-        return (NULL);
-    reste = '\0';
+    {
+		reste = malloc(1);
+		if (!reste)
+			return (NULL);
+		*reste = '\0';
+	}
+	reste = ft_read_line(fd, reste);
+	if (!reste)
+		return (NULL);
+	line = ft_extract_line(reste, ft_strlen(reste));
+	if (!line)
+	{
+		free(reste);
+		reste = NULL;
+		return (NULL);
+	}
+	tmp = ft_extract_rest(reste);
+	if (!tmp)
+		return (NULL);
+	free(reste);
+	reste = tmp;
+	if (!reste)
+		return (NULL);
+	return (line);
 }
