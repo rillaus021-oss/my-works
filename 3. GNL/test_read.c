@@ -157,6 +157,7 @@ char	*ft_append_buffer(char *tab, char *buffer)
     if (!new)
     {
         free(tab);
+		free(b_size);
         return (NULL);
     }
     free(tab);
@@ -181,6 +182,7 @@ char	*ft_read_line(int fd, char *tab)
         if (lect < 0)
         {
             free(tab);
+			free(b_size);
             return (NULL);
         }
         else if (lect == 0)
