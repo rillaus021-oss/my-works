@@ -2,7 +2,7 @@
 
 void ft_display_pokemon(t_pokemon pokemon)
 {
-    printf("====== POKEMON ======");
+    printf("====== POKEMON ======\n");
     printf("Nom : %s\n", pokemon.name);
     printf("Type : %s\n", pokemon.type);
     printf("Niveau : %d\n", pokemon.level);
