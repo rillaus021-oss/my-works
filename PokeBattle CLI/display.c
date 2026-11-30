@@ -10,5 +10,5 @@ void ft_display_pokemon(t_pokemon pokemon)
     printf("Attaque : %d\n", pokemon.attack);
     printf("Defense : %d\n", pokemon.defense);
     printf("Vitesse : %d\n", pokemon.speed);
-    printf("=====================");
+    printf("=====================\n");
 }
