@@ -165,11 +165,17 @@ char	*ft_append_buffer(char *tab, char *buffer)
 
 char	*ft_read_line(int fd, char *tab)
 {
-	char	b_size[BUFFER_SIZE + 1];
+	char	*b_size;
 	int		lect;
 	char	*new;
 
-    while (!ft_strchr(tab, '\n'))
+    b_size = malloc(BUFFER_SIZE + 1);
+	if (!b_size)
+	{
+		free(tab);
+		return (NULL);
+	}
+	while (!ft_strchr(tab, '\n'))
     {
         lect = read(fd, b_size, BUFFER_SIZE);
         if (lect < 0)
@@ -185,6 +191,7 @@ char	*ft_read_line(int fd, char *tab)
             return (NULL);
         tab = new;
     }
+	free(b_size);
 	return (tab);
 }
 
