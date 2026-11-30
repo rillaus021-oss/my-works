@@ -214,8 +214,6 @@ char    *get_next_line(int fd)
 		return (NULL);
 	}
 	tmp = ft_extract_rest(reste);
-	if (!tmp)
-		return (NULL);
 	free(reste);
 	reste = tmp;
 	return (line);

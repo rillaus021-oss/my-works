@@ -1,9 +1,7 @@
-#ifndef GET_NEXT_LINE.H
-# define GET_NEXT_LINE.H
+#ifndef GET_NEXT_LINE_H
+# define GET_NEXT_LINE_H
 
 # include <stdlib.h>
-# include <unistd.h>
-# include <stdio.h> 
 
 size_t	ft_strlen(const char *str);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
@@ -14,5 +12,6 @@ char	*ft_extract_line(char *buffer, int len);
 char	*ft_extract_rest(char *buffer);
 char	*ft_append_buffer(char *tab, char *buffer);
 char	*ft_read_line(int fd, char *tab);
+char    *get_next_line(int fd);
 
 #endif
