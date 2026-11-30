@@ -13,6 +13,6 @@ int main(void)
     pikachu.defense = 40;
     pikachu.speed = 90;
 
-    void ft_display_pokemon(t_pokemon pokemon);
+    ft_display_pokemon(t_pokemon pikachu);
     return (0);
 }
