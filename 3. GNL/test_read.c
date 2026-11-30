@@ -128,23 +128,17 @@ char	*ft_extract_line(char *buffer, int len)
 	return (tab);
 }
 
-char	*ft_extract_rest(char *buffer)
+char    *ft_extract_rest(char *buffer)
 {
     char    *start;
-    char    *tab;
 
     if (!buffer)
         return (NULL);
     start = ft_strchr(buffer, '\n');
     if (!start)
-        return (NULL); 
+        return (ft_substr(buffer, 0, 0));
     start++;
-    if (*start == '\0')
-        return (NULL);
-    tab = ft_substr(start, 0, (size_t)(ft_strlen(start)));
-    if (!tab)
-        return (NULL);
-    return (tab);
+    return (ft_substr(start, 0, ft_strlen(start)));
 }
 
 char	*ft_append_buffer(char *tab, char *buffer)
@@ -227,5 +221,10 @@ char    *get_next_line(int fd)
 	tmp = ft_extract_rest(reste);
 	free(reste);
 	reste = tmp;
+	if (!reste)
+	{
+		free(line);
+		return (NULL);
+	}
 	return (line);
 }
