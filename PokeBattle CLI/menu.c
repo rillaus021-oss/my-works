@@ -12,3 +12,16 @@ void    ft_display_menu(void)
     printf("[4] Quitter\n");
     printf("Votre choix ");
 }
+
+int     ft_get_choice(void)
+{
+    char     choice;
+    int    int_choice;
+
+    choice = get_next_line("main.c");
+    if (!choice)
+        return (NULL);
+    int_choice = ft_atoi(choice);
+    free(choice);
+    return (int_choice);
+}

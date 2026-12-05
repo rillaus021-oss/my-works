@@ -2,6 +2,8 @@
 # define POKEBATTLE_H
 
 #include <stdio.h>
+#include "get_next_line.h"
+#include "libft.h"
 
 typedef struct s_pokemon
 {
@@ -17,6 +19,7 @@ typedef struct s_pokemon
 
 void    ft_display_pokemon(t_pokemon pokemon);
 void    ft_display_menu(void);
+int     ft_get_choice(void);
 t_pokemon    ft_init_pikachu(void);
 t_pokemon    ft_init_salameche(void);
 t_pokemon    ft_init_carapuce(void);
