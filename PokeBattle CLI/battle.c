@@ -28,7 +28,7 @@ int ft_select_pokemon(t_pokemon pokedex[6])
     return (choice - 1);
 }
 
-int ft_select_enemy(int player);
+int ft_select_enemy(int player)
 {
     int enemy;
 
