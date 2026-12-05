@@ -15,12 +15,12 @@ void    ft_display_menu(void)
 
 int     ft_get_choice(void)
 {
-    char     choice;
+    char   *choice;
     int    int_choice;
 
     choice = get_next_line(0);
     if (!choice)
-        return (NULL);
+        return (-1);
     int_choice = ft_atoi(choice);
     free(choice);
     return (int_choice);
