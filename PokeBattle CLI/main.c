@@ -3,6 +3,7 @@
 int main(void)
 {
     int i;
+    int choice;
 
     i = 0;
     t_pokemon pokedex[6];
@@ -12,10 +13,24 @@ int main(void)
     pokedex[3] = ft_init_bulbizarre();
     pokedex[4] = ft_init_evoli();
     pokedex[5] = ft_init_fantominus();
-    while (i < 6)
+    
+    choice = ft_get_choice();
+    if (choice == 1)
+        printf("Combat bientot disponible");
+    else if (choice == 2)
     {
-        ft_display_pokemon(pokedex[i]);
-        i++;
+        while (i < 6)
+        {
+            ft_display_pokemon(pokedex[i]);
+            i++;
+        }
+        i = 0;
     }
+    else if (choice == 3)
+        printf("Historique bientot disponible");
+    else if (choice == 4 || choice == -1)
+        break;
+    else
+        printf("Choix invalide");
     return (0);
 }
