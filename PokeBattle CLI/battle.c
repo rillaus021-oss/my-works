@@ -19,8 +19,11 @@ int ft_select_pokemon(t_pokemon pokedex[6])
     choice = ft_get_choice();
     while (choice < 1 || choice > 6)
     {
+        if (choice == -1)
+            return (-1);
         printf("Veuillez entrer une saisie valide\n");
+        printf("Votre choix ");
         choice = ft_get_choice();
     }
-    return (-1);
+    return (choice - 1);
 }
