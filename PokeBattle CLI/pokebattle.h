@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include "get_next_line.h"
 #include "libft.h"
+#include <stdlib.h>
 
 typedef struct s_pokemon
 {
@@ -27,6 +28,6 @@ t_pokemon    ft_init_carapuce(void);
 t_pokemon    ft_init_bulbizarre(void);
 t_pokemon    ft_init_evoli(void);
 t_pokemon    ft_init_fantominus(void);
-
+int ft_select_enemy(int player);
 
 #endif
