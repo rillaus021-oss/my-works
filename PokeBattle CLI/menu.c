@@ -18,7 +18,7 @@ int     ft_get_choice(void)
     char     choice;
     int    int_choice;
 
-    choice = get_next_line("main.c");
+    choice = get_next_line(0);
     if (!choice)
         return (NULL);
     int_choice = ft_atoi(choice);
