@@ -1,7 +1,7 @@
 #ifndef POKEBATTLE_H
 # define POKEBATTLE_H
 
-#include <stdio.h> 
+#include <stdio.h>
 
 typedef struct s_pokemon
 {
