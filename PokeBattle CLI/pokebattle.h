@@ -20,6 +20,7 @@ typedef struct s_pokemon
 void    ft_display_pokemon(t_pokemon pokemon);
 void    ft_display_menu(void);
 int     ft_get_choice(void);
+int ft_select_pokemon(t_pokemon pokedex[6]);
 t_pokemon    ft_init_pikachu(void);
 t_pokemon    ft_init_salameche(void);
 t_pokemon    ft_init_carapuce(void);
