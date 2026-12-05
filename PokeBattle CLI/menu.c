@@ -10,4 +10,5 @@ void    ft_display_menu(void)
     printf("[2] Pokedex\n");
     printf("[3] Historique\n");
     printf("[4] Quitter\n");
+    printf("Votre choix ");
 }

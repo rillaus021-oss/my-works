@@ -20,7 +20,7 @@ t_pokemon    ft_init_salameche(void)
     salameche.name = "Salamèche";
     salameche.type = "Feu";
     salameche.level = 5;
-    salameche.hp = 100;
+    salameche.hp = 95;
     salameche.max_hp = 95;
     salameche.attack = 52;
     salameche.defense = 43;
@@ -34,7 +34,7 @@ t_pokemon    ft_init_carapuce(void)
     carapuce.name = "Carapuce";
     carapuce.type = "Eau";
     carapuce.level = 5;
-    carapuce.hp = 100;
+    carapuce.hp = 110;
     carapuce.max_hp = 110;
     carapuce.attack = 48;
     carapuce.defense = 65;
@@ -48,7 +48,7 @@ t_pokemon    ft_init_bulbizarre(void)
     bulbizarre.name = "Bulbizarre";
     bulbizarre.type = "Plante";
     bulbizarre.level = 5;
-    bulbizarre.hp = 100;
+    bulbizarre.hp = 105;
     bulbizarre.max_hp = 105;
     bulbizarre.attack = 49;
     bulbizarre.defense = 49;
@@ -76,7 +76,7 @@ t_pokemon    ft_init_fantominus(void)
     fantominus.name = "Fantominus";
     fantominus.type = "Spectre";
     fantominus.level = 5;
-    fantominus.hp = 100;
+    fantominus.hp = 80;
     fantominus.max_hp = 80;
     fantominus.attack = 65;
     fantominus.defense = 30;

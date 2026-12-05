@@ -16,5 +16,13 @@ typedef struct s_pokemon
 } t_pokemon;
 
 void    ft_display_pokemon(t_pokemon pokemon);
+void    ft_display_menu(void);
+t_pokemon    ft_init_pikachu(void);
+t_pokemon    ft_init_salameche(void);
+t_pokemon    ft_init_carapuce(void);
+t_pokemon    ft_init_bulbizarre(void);
+t_pokemon    ft_init_evoli(void);
+t_pokemon    ft_init_fantominus(void);
+
 
 #endif
