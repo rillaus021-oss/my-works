@@ -38,12 +38,12 @@ int ft_select_enemy(int player)
     return (enemy);
 }
 
-void ft_start_battle(t_pokemon pokedex)
+void ft_start_battle(t_pokemon pokedex[6])
 {
     int player;
     int enemy;
 
-    player = ft_select_pokemon(pokedex[6]);
+    player = ft_select_pokemon(pokedex);
     if (player == -1)
         return ;
     enemy = ft_select_enemy(player); 
