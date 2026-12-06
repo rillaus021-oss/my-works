@@ -29,5 +29,6 @@ t_pokemon    ft_init_bulbizarre(void);
 t_pokemon    ft_init_evoli(void);
 t_pokemon    ft_init_fantominus(void);
 int ft_select_enemy(int player);
+void ft_start_battle(t_pokemon pokedex[6]);
 
 #endif
