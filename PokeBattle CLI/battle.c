@@ -51,3 +51,8 @@ void ft_start_battle(t_pokemon pokedex[6])
     ft_display_pokemon(pokedex[enemy]);
     printf("Le combat commence !\n");
 }
+
+int ft_player_first(t_pokemon player, t_pokemon enemy)
+{
+    
+}

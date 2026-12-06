@@ -19,7 +19,7 @@ int main(void)
         ft_display_menu();
         choice = ft_get_choice();
         if (choice == 1)
-            printf("Combat bientot disponible\n");
+            ft_start_battle(pokedex);
         else if (choice == 2)
         {
             while (i < 6)
