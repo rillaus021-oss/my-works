@@ -142,7 +142,7 @@ Dans Push_swap, on mesure surtout la complexité en nombre de mouvements génér
 
 La complexité spatiale correspond à la quantité de mémoire utilisée.
 
-## 10. Le Disorder (désordre)
+## 10. Le Disorder (désordre) ✅
 
 Le disorder mesure à quel point une pile est mal triée.
 
@@ -172,7 +172,7 @@ Attention :
 - Éviter la division entière.
 - Retourner 0 si moins de deux nombres.
 
-## 11. L'indexation
+## 11. L'indexation ✅
 
 Donner un rang à chaque nombre selon sa position dans l'ordre croissant.
 
