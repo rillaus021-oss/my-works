@@ -33,10 +33,7 @@ int ft_select_enemy(int player)
     int enemy;
 
     enemy = rand() % 6;
-    if (enemy == ft_select_pokemon(t_pokemon pokedex[6]))
-    {
-        while (enemy == ft_select_pokemon(t_pokemon pokedex[6]))
-            enemy = rand() % 6;
-    }
+    while (enemy == player)
+        enemy = rand() % 6;
     return (enemy);
 }
