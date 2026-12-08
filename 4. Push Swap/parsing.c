@@ -12,7 +12,7 @@
 - strategy type: complex, simple, medium, adaptative
 - benchmarck */
 
-static int	ft_isdigit(const char *s)
+static int	ft_isdigit(const char *s)	
 {
 	size_t	i;
 
@@ -43,7 +43,7 @@ t_stack	*make_stack(const char **argv)
 		if (!ft_isdigit(argv[i]))
 			return (ft_lstclear(&stk), NULL);	//lstclear pour liberer la chaine ici car sinon ca liberait que le 1er node
 		/* cmp with other entries + creation of linked list */
-		create_lst(ft_atoi(argv[i]), &stk);		//verifier doublons et echecs alloc
+		create_lst(ft_atoi(argv[i]), &stk);		//verifier doublons et echecs alloc et INT MIN, INT MAX, a faire avant la conversion avec atoi
 		i++;
 	}
 	return (stk);
@@ -72,11 +72,11 @@ int	main(int argc, char **argv)
 
 		i = 1;
 		/* checking options bench + startegy */
-		while (argv[i][0] == '-' && argv[i][1] == '-' && i < 2)			//le i<2 dans le while nous empeche de traiter 2 options
+		while (argv[i][0] == '-' && argv[i][1] == '-' && i < 2)			//le i<2 dans le while nous empeche de traiter 2 options donc supprime le, verifier que argv[i] existe avant de dereferencer
 		{
 			if (argv[i][2] == 'b')
 				bench = strcmp(&argv[i][2], "bench");		//fonction standard non autorisee et strcmp return 0 quand chaines identiques
-			strategy = choose_strat(&argv[i][2]);			//il faut une recherche systematique de la strat et pas juste ponctuelle
+			strategy = choose_strat(&argv[i][2]);			//il faut une recherche ponctuelle de la strat et pas systematique, ne recherche pas de strat qudn --bench
 			i++;
 			if ((!bench && !strategy) || ((!bench || !strategy)
 				&& (argv[1][0] == '-' && argv[1][1] == '-')
@@ -84,7 +84,7 @@ int	main(int argc, char **argv)
 				return (free(stack_a), write(1, "Error\n", 6), 0);				//utilise le fd 2 au lieu de 1 vu qu'on est dans les erreurs pour stderr
 		}
 		/* building up stack + checking valid number entries*/
-		stack_a = make_stack((const char **)&argv[i]);
+		stack_a = make_stack((const char **)&argv[i]);		//verifier !make_stack et 
 	}
 	ft_lstclear(&stack_a);
 	return (0);
