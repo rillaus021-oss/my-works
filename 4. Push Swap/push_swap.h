@@ -19,5 +19,8 @@ int	    is_sorted(t_stack *a);
 int	    stack_size(t_stack *a);
 int	    is_valid_number(const char *str);
 int	    is_valid_range(const char *str);
+int	    has_duplicates(char **argv);
+int	    choose_strategy(const char *str);
+int	    is_bench(const char *str);
 
 #endif
