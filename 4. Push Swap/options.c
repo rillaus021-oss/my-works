@@ -43,7 +43,7 @@ int	main(int argc, char **argv)
 		}
 		else if	(choose_strategy(argv[i]))
 		{
-			if (strategy == 1)
+			if (strategy > 1)
 				{
 					write(2, "Error\n", 6);
 					return (1);
@@ -57,6 +57,8 @@ int	main(int argc, char **argv)
 		}
 		i++;
 	}
+	if (strategy == 0)
+		strategy = 4;
 	ft_printf("strategy: %d\n", strategy);
 	ft_printf("bench: %d\n", bench);
 	ft_printf("i: %d\n", i);
