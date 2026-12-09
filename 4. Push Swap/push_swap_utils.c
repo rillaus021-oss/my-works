@@ -1,3 +1,6 @@
+#include "push_swap.h"
+
+
 double	compute_disorder(t_stack *a)
 {
     long         mistakes;
