@@ -19,3 +19,18 @@ int	is_bench(const char *str)
 		return (0);
 	return (!ft_strcmp("--bench", str));
 }
+
+int	main(int argc, char **argv)
+{
+	int	i;
+	int	strategy;
+	int	bench;
+
+	i = 1;
+	strategy = 0;
+	bench = 0;
+
+	// Gestion des options
+
+	return (0);
+}
