@@ -30,7 +30,25 @@ int	main(int argc, char **argv)
 	strategy = 0;
 	bench = 0;
 
-	// Gestion des options
+	while (argv[i])
+	{
+		if (argv[i][0] != '-' && argv[i][1] != '-')
+			i++;
+		if (is_bench(argv[i]))
+		{
+			bench = 1;
+			i++;
+		}
+		if (choose_strategy(argv[i]))
+		{
+			strategy = choose_strategy(argv[i]);
+			i++;
+		}
+		else
+			write(2, "Error\n", 6);
+		if (is_valid_number(argv[i]))
+			break;
+	}
 
 	return (0);
 }
