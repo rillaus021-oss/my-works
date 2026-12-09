@@ -29,33 +29,25 @@ int	main(int argc, char **argv)
 	i = 1;
 	strategy = 0;
 	bench = 0;
-
+	if (argc == 1)
+		return (0);
 	while (argc > i && argv[i][0] == '-' && argv[i][1] == '-')
 	{
-		if (is_bench(argv[i]))
-		{
-			if (bench == 1)
-				{
-					write(2, "Error\n", 6);
-					return (1);
-				}
+		if (is_bench(argv[i]) && !bench)
 			bench = 1;
-		}
-		else if	(choose_strategy(argv[i]))
-		{
-			if (strategy > 1)
-				{
-					write(2, "Error\n", 6);
-					return (1);
-				}
+		else if	(choose_strategy(argv[i]) && !strategy)
 			strategy = choose_strategy(argv[i]);
-			}
 		else
 		{
 			write(2, "Error\n", 6);
 			return (1);
 		}
 		i++;
+	}
+	if (argc == i)
+	{
+		write(2, "Error\n", 6);
+		return (1);
 	}
 	if (strategy == 0)
 		strategy = 4;
