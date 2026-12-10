@@ -25,8 +25,7 @@ int	choose_strategy(const char *str)
 	return (0);
 }
 
-/* Contrat cible : -1 si erreur, indice du premier nombre sinon.
- * TODO : vérifier le retour de succès, la stratégie par défaut et la fin. */
+/* j'ai terminé ce que j'avais commencé */
 int	parse_options(int argc, char **argv, int *strategy, int *bench)
 {
 	int	i;
@@ -34,6 +33,7 @@ int	parse_options(int argc, char **argv, int *strategy, int *bench)
 	i = 1;
 	*strategy = 0;
 	*bench = 0;
+	/* i < argc évite les accès hors limites */
 	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
 		if (!ft_strcmp("--bench", argv[i]) && !*bench)
@@ -44,5 +44,12 @@ int	parse_options(int argc, char **argv, int *strategy, int *bench)
 			return (-1);
 		i++;
 	}
-	return (1);
+	/* vérifie s'il reste des arguments, ce qu'on ne veut pas.
+	 * -1 permet de transférer erreur au main */
+	if (i == argc)
+		return (-1);
+	if (*strategy == 0)
+		*strategy = 4;
+	/* position du 1er arg à traiter */
+	return (i);
 }
