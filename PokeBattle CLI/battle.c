@@ -54,5 +54,8 @@ void ft_start_battle(t_pokemon pokedex[6])
 
 int ft_player_first(t_pokemon player, t_pokemon enemy)
 {
-    
+    if (player.speed >= enemy.speed)
+        return (1);
+    if (player.speed < enemy.speed)
+        return (0);
 }
