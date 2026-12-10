@@ -34,7 +34,7 @@ int             ft_calculate_damage(t_pokemon attacker, t_pokemon defender);
 void            ft_apply_damage(t_pokemon *defender, int damage);
 void            ft_attack(t_pokemon *attacker, t_pokemon *defender);
 int             ft_player_first(t_pokemon player, t_pokemon enemy);
-void            ft_battle_loop(t_pokemon *player, t_pokemon *enemy)
+void            ft_battle_loop(t_pokemon *player, t_pokemon *enemy);
 
 
 #endif
