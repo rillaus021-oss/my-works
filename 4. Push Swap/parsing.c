@@ -20,8 +20,7 @@ int	is_valid_number(const char *str)
 	return (1);
 }
 
-/* TODO : conversion non sécurisée sur les très longues chaînes.
- * L'appelant vérifie la syntaxe, mais cela ne garantit pas la plage. */
+/* conversion non sécurisée sur les très longues chaînes */
 long int	ft_atol(const char *str)
 {
 	long long	nbr;
@@ -40,6 +39,9 @@ long int	ft_atol(const char *str)
 	while (str[i] && str[i] >= '0' && str[i] <= '9')
 	{
 		nbr = (nbr * 10) + (str[i] - '0');
+		/* fixed limits */
+		if (nbr * sig < INT_MIN || nbr * sig > INT_MAX)
+			return (nbr * sig);
 		i++;
 	}
 	return (nbr * sig);
