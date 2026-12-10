@@ -1,5 +1,15 @@
 #include "push_swap.h"
 
+int	ft_strcmp(const char *input, const char *option)
+{
+	size_t	i;
+
+	i = 0;
+	while (input[i] && (input[i] == option[i]))
+		i++;
+	return ((unsigned char)input[i] - (unsigned char)option[i]);
+}
+
 int	choose_strategy(const char *str)
 {
 	if (!str)
@@ -15,54 +25,24 @@ int	choose_strategy(const char *str)
 	return (0);
 }
 
-int	is_bench(const char *str)
+/* Contrat cible : -1 si erreur, indice du premier nombre sinon.
+ * TODO : vérifier le retour de succès, la stratégie par défaut et la fin. */
+int	parse_options(int argc, char **argv, int *strategy, int *bench)
 {
-	if (!str)
-		return (0);
-	return (!ft_strcmp("--bench", str));
-}
-
-// pouvoir recuperer plusieurs infos par fonction -> parametre par adresse
-int parse_options(int argc, char **argv, int *strategy, int *bench)
-{
-	int i;
+	int	i;
 
 	i = 1;
 	*strategy = 0;
 	*bench = 0;
-
-	while (argc > i && argv[i][0] == '-' && argv[i][1] == '-')
+	while (i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
-		if (is_bench(argv[i]) && !*bench)
+		if (!ft_strcmp("--bench", argv[i]) && !*bench)
 			*bench = 1;
-		else if	(choose_strategy(argv[i]) && !*strategy)
+		else if (choose_strategy(argv[i]) && !*strategy)
 			*strategy = choose_strategy(argv[i]);
 		else
-		{
-			write(2, "Error\n", 6);
-			return (1);
-		}
+			return (-1);
 		i++;
 	}
-}
-
-int	main(int argc, char **argv)
-{
-	int	i;
-	int	strategy;
-	int	bench;
-
-	i = 1;
-	strategy = 0;
-	bench = 0;
-	if (argc == 1)
-		return (0);
-	if (argc == i)
-	{
-		write(2, "Error\n", 6);
-		return (1);
-	}
-	if (strategy == 0)
-		strategy = 4;
-	return (0);
+	return (1);
 }

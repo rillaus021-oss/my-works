@@ -1,23 +1,23 @@
 #include "push_swap.h"
 
+/* Point d'entrée provisoire : préparation et libération uniquement.
+ * TODO : revoir l'intégration, puis ajouter les opérations et le tri. */
 int	main(int argc, char **argv)
 {
-	int	i;
+	t_stack	*a;
+	int		i;
+	int		strategy;
+	int		bench;
 
-	i = 1;
-	while (argc > i)
-	{
-		if (!is_valid_number(argv[i]) || !is_valid_range(argv[i]))
-        {
-            write(2, "Error\n", 6);
-            return (1);
-        }
-		i++;
-	}
-	if (has_duplicates(argv))
-    {
-        write(2, "Error\n", 6);
-        return (1);
-    }
+	if (argc == 1)
+		return (0);
+	i = parse_options(argc, argv, &strategy, &bench);
+	if (i == -1)
+		return (write(2, "Error\n", 6), 1);
+	a = make_stack(argv + i);
+	if (!a)
+		return (write(2, "Error\n", 6), 1);
+	index_stack(a);
+	ft_lstclear(&a);
 	return (0);
 }
