@@ -65,13 +65,13 @@ void ft_battle_loop(t_pokemon *player, t_pokemon *enemy)
         return ;
     while (player->hp > 0 && enemy->hp > 0)
     {
-        if (ft_player_first(player, enemy) == 1)
+        if (ft_player_first(*player, *enemy) == 1)
         {
             ft_attack(player, enemy);
             if (enemy->hp > 0)
                 ft_attack(enemy, player);
         }
-        if (ft_player_first(player, enemy) == 0)
+        else
         {
             ft_attack(enemy, player);
             if (player->hp > 0)
@@ -80,6 +80,6 @@ void ft_battle_loop(t_pokemon *player, t_pokemon *enemy)
     }
     if (player->hp == 0)
         printf("Defaite\n");
-    if (enemy->hp == 0)
+    else if (enemy->hp == 0)
         printf("Victoire\n");
 }
