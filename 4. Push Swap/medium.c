@@ -93,8 +93,31 @@ void	push_all_chunks(t_stack **a, t_stack **b)
 	max = chunk_size;
 	while (min < size)
 	{
-		/* Transférer le chunk actuel */
-		/* Augmenter min de chunk_size */
-		/* Augmenter max de chunk_size */
+		push_chunk(a, b, min, max);
+        min += chunk_size;
+        max += chunk_size;
 	}
+}
+
+/* trouver le plus grand index pour recup les nb du plus grand au plus petit */
+int	find_max(t_stack *b)
+{
+	int	max;
+	int	pos;
+	int	max_pos;
+    
+    max = -1;
+    max_pos = -1;
+    pos = 0;
+    while (b)
+    {
+        if (b->index > max)
+        {
+            max = b->index;
+            max_pos = max;
+        }
+        b = b->next;
+        pos++;
+    }
+    return (max_pos);
 }
