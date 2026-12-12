@@ -136,3 +136,13 @@ void	return_to_a(t_stack **a, t_stack **b)
 		push(a, b);
 	}
 }
+
+/* assemblage des fonctions */
+void	medium_sort(t_stack **a, t_stack **b)
+{
+	if (!a || !b || !*a)
+		return ;
+	/* Verifier si A est deja triee */
+	/* Transferer tous les chunks vers B */
+	/* Reconstruire A */
+}
