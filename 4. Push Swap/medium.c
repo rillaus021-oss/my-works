@@ -114,10 +114,25 @@ int	find_max(t_stack *b)
         if (b->index > max)
         {
             max = b->index;
-            max_pos = max;
+            max_pos = pos;
         }
         b = b->next;
         pos++;
     }
     return (max_pos);
+}
+
+/* récupère les éléments dans B dans l'ordre décroissant */
+void	return_to_a(t_stack **a, t_stack **b)
+{
+	int	pos;
+
+	if (!a || !b)
+		return ;
+	while (*b)
+	{
+		pos = find_max(*b);
+		move_to_top(b, pos);
+		push(a, b);
+	}
 }
