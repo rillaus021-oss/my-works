@@ -42,13 +42,17 @@ void ft_start_battle(t_pokemon pokedex[6])
 {
     int player;
     int enemy;
+    t_pokemon player_pokemon;
+    t_pokemon enemy_pokemon;
 
     player = ft_select_pokemon(pokedex);
     if (player == -1)
         return ;
-    enemy = ft_select_enemy(player); 
-    ft_display_pokemon(pokedex[player]);
-    ft_display_pokemon(pokedex[enemy]);
+    enemy = ft_select_enemy(player);
+    player_pokemon = player;
+    enemy_pokemon = enemy;
+    ft_display_pokemon(pokedex[player_pokemon]);
+    ft_display_pokemon(pokedex[enemy_pokemon]);
     printf("Le combat commence !\n");
 }
 
